@@ -234,14 +234,15 @@ def seed():
 
 def extra_data_files(patch):
     """data appended after the reverts of patch <patch>: generated units_patch<P>.xml (split_units.py) and
-    hand-written data_upto<N>_<name>.xml (for patches 1..N), in name order."""
+    hand-written data_upto<N>_<name>.xml (for patches 1..N) and data_only<N>_<name>.xml (for patch N alone),
+    in name order."""
     out = []
     up = os.path.join(LAYER_DIR, "units_patch%d.xml" % patch)
     if os.path.exists(up):
         out.append(up)
     for f in sorted(os.listdir(LAYER_DIR)):
-        m = re.match(r"data_upto(\d)_\w+\.xml$", f)
-        if m and patch <= int(m.group(1)):
+        m = re.match(r"data_(upto|only)(\d)_\w+\.xml$", f)
+        if m and (patch == int(m.group(2)) or (m.group(1) == "upto" and patch < int(m.group(2)))):
             out.append(os.path.join(LAYER_DIR, f))
     return out
 

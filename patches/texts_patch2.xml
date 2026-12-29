@@ -143,6 +143,9 @@
 		<Replace Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
 			<Text>For every other Civilization you have met, receive +1 [ICON_CULTURE] Culture in your [ICON_CAPITAL] Capital for every 5 [ICON_CULTURE] Culture their [ICON_CAPITAL] Capital generates each turn. Upon selecting your first Tenet in an Ideology, immediately receive 2 Guerrilleros.</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_UNIT_ENGLISH_SHIPOFTHELINE_STRATEGY">
+			<Text>The Ship of the Line is a heavy alternative to the Frigate.[NEWLINE]It has a higher Ranged Combat Strength and a bonus against cities, but it is slower and more expensive.[NEWLINE][NEWLINE]It cannot be upgraded into; Ships of the Line upgrade to Dreadnoughts.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HUBBLE_HELP">
 			<Text>In all your cities:[NEWLINE]+100% [ICON_PRODUCTION] Production when building Spaceship Parts.</Text>
 		</Replace>

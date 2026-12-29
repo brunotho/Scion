@@ -1282,6 +1282,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Group: What units need
 - Changed: {Strategic Resource Requirements} Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: {Strategic Resource Requirements} Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
+- Changed: {Strategic Resource Requirements} Ship of the Line: 4 Iron (was 1)
 - Changed: {Strategic Resource Requirements} Chariot Archer, Horseman, Lancer: 2 Horses (was 1)
 - Changed: {Strategic Resource Requirements} Knight, Cavalry: 2 Horses and 1 Iron (was 1 Horse)
 - Changed: {Strategic Resource Requirements} Triplane 2 Oil (was 1); Aircraft Carrier, Submarine, Mechanized Infantry, Heavy Cruiser: 2 Oil (was none)
@@ -1963,6 +1964,7 @@ Tags: units
 Patch: 3
 - Changed: Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
+- Changed: Ship of the Line: 4 Iron (was 1)
 - Changed: Chariot Archer, Horseman, Lancer: 2 Horses (was 1)
 - Changed: Knight, Cavalry: 2 Horses and 1 Iron (was 1 Horse)
 - Changed: Triplane 2 Oil (was 1); Aircraft Carrier, Submarine, Mechanized Infantry, Heavy Cruiser: 2 Oil (was none)
@@ -2419,7 +2421,7 @@ Tags: units, naval
 Patch: 2
 - Changed: Frigate:
   - obsolete at Steam Power (was Electronics)
-  - upgrades to the Dreadnought (was the Battleship), and so does England's Ship of the Line
+  - upgrades to the Dreadnought (was the Battleship)
 
 DREADNOUGHT (NEW) (UNIT_DREADNOUGHT)
 ------------------------------------
@@ -4459,7 +4461,7 @@ Patch: 3
 SHIP OF THE LINE (NEW) (UNIT_ENGLISH_SHIPOFTHELINE)
 ----------------------------------------------------
 Tags: units, naval
-Patch: 3
+Patch: 2
 Was England's unique Frigate; now a ship of its own that every civ builds next to the Frigate.
 - Added: Ship of the Line:
   - available at Navigation, obsolete at Steam Power
@@ -4467,10 +4469,11 @@ Was England's unique Frigate; now a ship of its own that every civ builds next t
   - 25 Combat Strength
   - 33 Ranged Strength
   - 5 movement
-  - needs 4 Iron
+  - needs 1 Iron
   - starts with Broadside (+33% Combat Strength when attacking cities; lost on upgrade)
   - upgrades to the Dreadnought
-- Dev: its upgrade to the Dreadnought and obsolescence at Steam Power already come with patch 2 (like the Frigate's); the Ship of the Line had Blind Spot, Docked and Swift Transport twice (duplicate rows), the doubles were removed
+- Dev: 2026-12-29 (user): moved from patch 3 to patch 2; only its 4 Iron stay in patch 3 (Strategic Resource Requirements), and England has one unique less in patch 2 (patches/data_only2_england.xml)
+- Dev: the Ship of the Line had Blind Spot, Docked and Swift Transport twice (duplicate rows), the doubles were removed
 
 ENGLAND (CIVILIZATION_ENGLAND)
 ------------------------------
@@ -4485,7 +4488,7 @@ Patch: 3
   | costs 85[NEWLINE]Replaces the National Intelligence Agency.[NEWLINE][NEWLINE]Like the National Intelligence Agency:[NEWLINE]Provides 1 more spy and levels up all your existing spies.[NEWLINE]Enemy spies are 15% less effective.[NEWLINE]Must have a Constabulary in all cities.[NEWLINE][NEWLINE]In addition:[NEWLINE]A dead [ICON_SPY] Spy is replaced 1 turn sooner.[NEWLINE][ICON_RESEARCH] Science stolen by your spies also gives the same amount of [ICON_GOLD] Gold.[NEWLINE]The first successful coup in each [ICON_CITY_STATE] City-State gives 150 [ICON_GOLD] Gold per era (600 in the Renaissance Era, 750 in the Industrial Era, ...).
 - Reworked: UNIT_ENGLISH_LONGBOWMAN
   | 8 Strength · 20 Ranged Strength (range 3) · 2 Movement · costs 88[NEWLINE]Replaces the Crossbowman. Stronger [ICON_RANGE_STRENGTH] Ranged attack and +1 Range, but weaker in melee and more expensive.[NEWLINE]-20% [ICON_STRENGTH] Combat Strength when attacking cities.
-- Removed: Ship of the Line (unique Frigate); every civ builds it now (see Ship of the Line)
+- Dev: the Ship of the Line is no longer England's: that comes with patch 2 (its own card)
 - Dev: writing a Political Treatise shows the Culture gained over the Great Writer; England's first one is marked "(doubled)"
 - DLL: Buildings.SpyReviveTurnsChange, StolenScienceGold, CoupGoldPerEra; saved player fields m_iCoupGoldUsed0/1 (building 299)
 - DLL: Traits.LekmodFirstWriterDouble; saved player flags m_iCivFlags

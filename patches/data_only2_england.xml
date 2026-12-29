@@ -1,0 +1,5 @@
+<!-- Patch 2 only (user, 2026-12-29): the Ship of the Line belongs to every civ from patch 2 on, while the rest of England's
+     rework is patch 3 (its rows go back to v35.4 below that). England has only the Longbowman until then. -->
+	<Civilization_UnitClassOverrides>
+		<Delete CivilizationType="CIVILIZATION_ENGLAND" UnitClassType="UNITCLASS_FRIGATE"/>
+	</Civilization_UnitClassOverrides>

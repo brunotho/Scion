@@ -35,6 +35,9 @@ ERA_COST = {"ERA_MODERN": 1.03, "ERA_POSTMODERN": 1.05, "ERA_FUTURE": 1.05}
 TOPIC = {"UNIT_HANDAXE": 1, "UNIT_PROPHET": 1, "UNIT_WRITER": 1, "UNIT_ARTIST": 1, "UNIT_MUSICIAN": 1,
          "UNIT_GREAT_ADMIRAL": 2, "UNIT_CARAVAN": 2, "UNIT_CARGO_SHIP": 2, "UNIT_SKIFF": 2,
          "UNIT_MARINE": 2, "UNIT_EXPEDITIONARY_FORCE": 2,
+         # every civ builds it from patch 2 on, only its 4 Iron wait for patch 3 (user, 2026-12-29);
+         # England's Frigate override goes with patches/data_only2_england.xml
+         "UNIT_ENGLISH_SHIPOFTHELINE": 2,
          "UNIT_MISSIONARY": 4, "UNIT_INQUISITOR": 4}
 LATE_ERAS = {"ERA_MODERN", "ERA_POSTMODERN", "ERA_FUTURE"}
 

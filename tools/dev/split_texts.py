@@ -7,6 +7,7 @@ Writes patches/texts_patch<P>.xml (Replace rows, appended by patch_layers.py bui
 - patches 1-2: Royal Library and Dance Hall with their v35.4 effects in the one slot type.
 - patches 1-2: the Hubble Space Telescope without the +15 XP for Spaceship Parts (patch 3, with military parts).
 - patches 1-2: Synthetic Industry and Atomic Program with their smaller resource amounts; patch 1: Beachhead's Amphibious.
+- patch 2: the Ship of the Line without its 4 Iron (patch 3).
 Usage: python tools/dev/split_texts.py
 """
 import os, re, sys
@@ -92,6 +93,8 @@ def main():
              "Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.")
         swap(p, "TXT_KEY_POLICY_ATOMIC_PROGRAM_HELP", "Provides 4 [ICON_RES_URANIUM] Uranium.", "Provides 2 [ICON_RES_URANIUM] Uranium.")
         swap(p, "TXT_KEY_POLICY_ATOMIC_PROGRAM_HELP", "[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.", "")
+    swap(2, "TXT_KEY_UNIT_ENGLISH_SHIPOFTHELINE_STRATEGY", "it is slower, more expensive and needs 4 Iron.",
+         "it is slower and more expensive.")
     swap(1, "TXT_KEY_POLICY_BEACHHEAD_HELP", "Land units get Amphibious I.",
          "Land units get Amphibious (no combat penalty when attacking from the sea or across a river).")
     for p, rows in out.items():
