@@ -3064,7 +3064,7 @@ Patch: 1
 - Now: only the World Ideology proposal can make you switch ideology
 - Now: Tourism toward other civs keeps fractions until the end, so small amounts and modifiers don't get rounded away
 - Removed: dissidents (public opinion unhappiness from ideologies), other civs' influence pushing you to switch ideology, and the +25% Tourism each from open borders, trade routes and diplomats
-  - Hover: Cuba's 50% less Unhappiness from Ideology pressure is gone too, also while Charter of Civil Liberties brings public opinion back
+  - Hover: Cuba's 50% less Unhappiness from Ideology pressure is gone too. It also doesn't return while Charter of Civil Liberties, a new World Congress proposal, brings public opinion back
 - DLL: LEKMOD_NO_PUBLIC_OPINION, INFLUENCE_COMBAT_BONUS, TOURISM_DECIMALS
 
 GREAT WORK BUILDINGS (BUILDING_AMPHITHEATER, BUILDING_OPERA_HOUSE, BUILDING_MUSEUM, BUILDING_BROADCAST_TOWER)
@@ -3648,7 +3648,7 @@ Patch: 1
 - New: POLICY_RE_EDUCATION_ORDER
   | [COLOR_POSITIVE_TEXT]Re-Education[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Constabulary and Courthouse.[NEWLINE]Resistance in cities you capture lasts half as long.
   - also in Autocracy
-- Changed: shorter resistance from Colonial Administration and Re-Education adds up (both: no resistance beyond the minimum of 1 turn)
+- Dev: (too niche for players, user 2026-12-29) shorter resistance from Colonial Administration and Re-Education adds up (both: no resistance beyond the minimum of 1 turn)
 - Group: Tier 3
 - Reworked: POLICY_DICTATORSHIP_PROLETARIAT
   | [COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-30% unit [ICON_GOLD] Gold maintenance.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE]New military units get Conscript (-10% [ICON_STRENGTH] Combat Strength).
