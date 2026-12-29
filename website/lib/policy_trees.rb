@@ -10,9 +10,17 @@ module PolicyTrees
 
   module_function
 
-  def load(override_dir)
+  # patch: a topic patch below 4 takes the tooltips written for that patch (patches/texts_patch<P>.xml), like
+  # GameRefs.load; without them Synthetic Industry's diagram said 15 Oil next to the card's 8 (user, 2026-12-29).
+  def load(override_dir, patch: 4)
     data = Civs.strip_comments(File.read(File.join(override_dir, "CIV5Units.xml"), encoding: "UTF-8"))
     texts = Civs.load_texts(File.join(override_dir, "CIV5Units_Mongol.xml"))
+    own = File.expand_path("../../patches/texts_patch#{patch}.xml", override_dir)
+    if patch < 4 && File.exist?(own)
+      texts = texts.merge(Civs.load_texts(own))
+    elsif patch < 4
+      warn "policy trees: #{own} is missing, patch #{patch} shows the full game's texts"
+    end
     by_type = lambda do |table|
       h = Civs.rows(data, table).each_with_object({}) { |r, acc| acc[r["Type"]] = r if r["Type"] }
       Civs.apply_updates(data, table, h)

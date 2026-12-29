@@ -31,6 +31,8 @@ jobs:
             LEKMOD/Override/CIV5Units.xml
             LEKMOD/Override/CIV5Units_Mongol.xml
             map/CHANGELOG.txt
+            patches/*.txt
+            patches/*.xml
           sparse-checkout-cone-mode: false
 
       - name: Set up Ruby

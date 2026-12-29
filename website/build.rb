@@ -345,17 +345,17 @@ warn "map changelog not found: #{options[:map]}" unless map_text
 patches = Patches.load(File.join(SITE, "data", "patches.txt"))
 default_patch = Patches.default(patches)
 policy_trees_by_name = PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override"))
-# A patch page's trees leave out the policies a later patch adds (a whole-type line in patches/layer<N>*.txt);
-# their texts stay the full game's.
+# A patch page's trees leave out the policies a later patch adds (a whole-type line in patches/layer<N>*.txt)
+# and show the tooltips that patch ships.
 later_policies = lambda do |p|
   ((p + 1)..4).flat_map { |n| Dir[File.join(ROOT, "patches", "layer#{n}*.txt")] }
               .flat_map { |f| File.readlines(f, encoding: "UTF-8").map(&:strip) }
               .grep(/\APOLICY_[A-Z0-9_]+\z/)
 end
 policy_trees_for = lambda do |p|
+  next policy_trees_by_name if p >= 4
   gone = later_policies.(p)
-  return policy_trees_by_name if gone.empty?
-  policy_trees_by_name.transform_values do |t|
+  PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override"), patch: p).transform_values do |t|
     t.dup.tap do |c|
       c.nodes = t.nodes.reject { |n| gone.include?(n.type) }
       c.links = t.links.reject { |a, b| gone.include?(a) || gone.include?(b) }
@@ -399,7 +399,7 @@ policy_trees = policy_trees_by_name.values.reject { |t| t.nodes.empty? }
 beliefs = Beliefs.load(File.join(ROOT, "LEKMOD", "Override"))
 # one Civilopedia page, for the current download (user, 2026-12-12: no patch selector; was one page per patch):
 # patch 4 = the full game, read live; patches 1-3 from the snapshots of website/gen_civilopedia.rb
-pedia_hash = (CivilopediaSnapshots.input_hash rescue nil) # nil on GitHub, where the layers aren't checked out
+pedia_hash = (CivilopediaSnapshots.input_hash rescue nil) # nil on GitHub, where tools/dev isn't checked out
 [default_patch].each do |patch|
   data = if patch.number >= 4
            { trees: policy_trees, civs: civs, beliefs: beliefs }
@@ -416,11 +416,14 @@ pedia_hash = (CivilopediaSnapshots.input_hash rescue nil) # nil on GitHub, where
   page = render("civilopedia", trees: data[:trees], civs: data[:civs], beliefs: data[:beliefs], patch: patch, patches: patches)
   write_page(out, "civilopedia.html", "Civilopedia", page, page_class: "with-sidebar", nav: "civilopedia.html", searchable: true)
 end
+# on the History page each card's tree is the one of the card's own patch
+trees_by_patch = Hash.new { |h, p| h[p] = policy_trees_for.(p) }
+history_trees = cards.to_h { |c| [c.name, trees_by_patch[c.patch || 4][c.name]] }
 # History (user, 2026-11-30): every card, with the old version-to-version comparison, topic filters and search
 all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
 versions = [["0", "LEKMOD v35.4 (fork point)"]] + releases.map { |r| [r.index.to_s, r.title] }
 write_page(out, "history.html", "History",
-           link_see_refs(render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: policy_trees_by_name,
+           link_see_refs(render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: history_trees,
                   previous: patches.select { |p| p.released? && !p.previous.to_s.empty? }.max_by(&:number)), see_targets, "history.html", see_unmatched),
            page_class: "with-sidebar")
 see_unmatched.uniq.each { |n| warn "changelog: \"(see #{n})\" names no card" }
