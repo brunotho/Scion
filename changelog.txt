@@ -3062,7 +3062,7 @@ Patch: 1
 - Now: only the World Ideology proposal can make you switch ideology
 - Now: Tourism toward other civs keeps fractions until the end, so small amounts and modifiers don't get rounded away
 - Removed: dissidents (public opinion unhappiness from ideologies), other civs' influence pushing you to switch ideology, and the +25% Tourism each from open borders, trade routes and diplomats
-- Removed: Cuba's 50% less Unhappiness from Ideology pressure (also while Charter of Civil Liberties brings public opinion back)
+  - Hover: Cuba's 50% less Unhappiness from Ideology pressure is gone too, also while Charter of Civil Liberties brings public opinion back
 - DLL: LEKMOD_NO_PUBLIC_OPINION, INFLUENCE_COMBAT_BONUS, TOURISM_DECIMALS
 
 GREAT WORK BUILDINGS (BUILDING_AMPHITHEATER, BUILDING_OPERA_HOUSE, BUILDING_MUSEUM, BUILDING_BROADCAST_TOWER)
@@ -3746,6 +3746,7 @@ EXPANSIONISM (POLICY_BRANCH_EXPLORATION)
 ----------------------------------------
 Tags: policies, naval, units, buildings
 Patch: 2
+Replaces the Exploration policy tree.
 - Reworked: POLICY_BRANCH_EXPLORATION
   | Adopting Expansionism:[NEWLINE][ICON_BULLET]+1 Sight for land and naval units[NEWLINE][ICON_BULLET]Allows training [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors[NEWLINE][ICON_BULLET]A free [ICON_UNIT_SETTLER] Settler appears in your capital[NEWLINE][ICON_BULLET]Reveals the routes explorers would walk from your capital to every other civilization's capital, and most of the shoreline of your home continent[NEWLINE][ICON_BULLET]Unlocks building the Tower of Belem[NEWLINE][NEWLINE]Completing the Expansionism tree:[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each Luxury resource[NEWLINE][ICON_BULLET]Buy [ICON_GREAT_ADMIRAL] Great Admirals with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on
 - Reworked: POLICY_NAVAL_TRADITION
