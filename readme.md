@@ -2,7 +2,7 @@
 
 Scion is a Civilization V (Brave New World) multiplayer mod, with its own balance work, interface additions and its own map, Scion Pangaea.
 
-- Website (changelog, installation, Civilopedia): https://brunotho.github.io/Scion/
+- Website (changelog, installation): https://brunotho.github.io/Scion/
 - Download: the latest release on this repository's Releases page
 - Report a bug: https://brunotho.github.io/Scion/report.html
 
